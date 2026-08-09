@@ -1,0 +1,13 @@
+# Atlas Book Configuration
+title: "TheMidlifePhysiqueBlueprint"
+author: "Atlas Publishing System"
+target_word_count: 50000
+model:
+  name: "qwen2.5:latest"
+  base_url: "http://localhost:11434"
+outline:
+  hierarchical: true
+  min_chapters: 5
+  max_chapters: 10
+quality:
+  score_threshold: 80.0

@@ -1,0 +1,1 @@
+"""Atlas local web dashboard."""

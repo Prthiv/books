@@ -1,0 +1,45 @@
+# Atlas Publishing OS - Global Configuration
+# Loaded at runtime by atlas.config.load_atlas_config()
+
+ollama:
+  model_name: "qwen2.5:latest"
+  base_url: "http://localhost:11434"
+  embed_model: "nomic-embed-text"
+  context_size: 16384
+  temperature: 0.7
+  structured_temperature: 0.2
+  # Connect is short. Read is idle-between-stream-chunks (NOT total wall clock).
+  # Streaming keeps tokens flowing so long outline/write jobs do not ReadTimeout.
+  connect_timeout: 60.0
+  read_timeout: 180.0
+  write_timeout: 60.0
+  pool_timeout: 10.0
+  max_retries: 3
+  structured_retries: 3
+  prefer_streaming: true
+  native_json_schema: true
+
+quality:
+  score_threshold: 80.0
+  max_editor_iterations: 3
+
+outline:
+  hierarchical: true
+  min_chapters: 10
+  max_chapters: 25
+  min_sections_per_chapter: 3
+  max_sections_per_chapter: 6
+  skeleton_max_tokens: 2500
+  chapter_expand_max_tokens: 2000
+  words_per_section: 1200
+
+writing:
+  section_min_words: 800
+  section_max_words: 1500
+  knowledge_results: 4
+  continuity_summaries: 3
+
+paths:
+  books_dir: "./books"
+  configs_dir: "./configs"
+  logs_dir: "./logs"
